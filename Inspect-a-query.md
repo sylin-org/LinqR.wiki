@@ -19,7 +19,7 @@ and the engine's plan. SQLite computes the aggregate. A scan of the table
 inside SQLite is consistent with delivering just one answer to Rust.
 
 The layout and access path can vary with the database and indexes. For actual
-delivery times, [attach a monitor to the execution](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md#inspect-a-run).
+delivery times, [attach a monitor to the execution](https://github.com/sylin-org/LinqR/blob/main/docs/PROVIDERS.md#inspect-a-run).
 A plan alone can't tell you how long a run took.
 
 ## What happens when evaluation fails?
@@ -49,7 +49,7 @@ That rule belongs to the caller. LinqR has no basis for deciding whether a
 zero estimate means free work, missing information or a mistake.
 
 A provider that cannot preserve an operation must return an error.
-[Check the four kinds of storage error](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md#errors) and the
-[provider matrix](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md#conformance-matrix) before moving a query.
+[Check the four kinds of storage error](https://github.com/sylin-org/LinqR/blob/main/docs/PROVIDERS.md#errors) and the
+[provider matrix](https://github.com/sylin-org/LinqR/blob/main/docs/PROVIDERS.md#conformance-matrix) before moving a query.
 
-**End of the tour.** Reference: [Read a compiler error](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/DIAGNOSTICS.md) · [Worked examples](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md) · [Verify an adapter](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/ADAPTERS.md#verify-before-claiming-support)
+**End of the tour.** Reference: [Read a compiler error](https://github.com/sylin-org/LinqR/blob/main/docs/DIAGNOSTICS.md) · [Worked examples](https://github.com/sylin-org/LinqR/blob/main/docs/SCENARIOS.md) · [Verify an adapter](https://github.com/sylin-org/LinqR/blob/main/docs/ADAPTERS.md#verify-before-claiming-support)

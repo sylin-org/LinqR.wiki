@@ -54,7 +54,7 @@ println!("{jobs} tickets, {points} points");
 You get **2 tickets, 21 points**. Ask for the summary directly when you only
 need the numbers.
 
-For a longer queue, [pull pages on demand](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md#8-pull-the-next-page-when-the-caller-asks).
-For a breakdown by owner, [group the rows](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md#5-how-is-open-work-split-between-owners).
+For a longer queue, [pull pages on demand](https://github.com/sylin-org/LinqR/blob/main/docs/SCENARIOS.md#8-pull-the-next-page-when-the-caller-asks).
+For a breakdown by owner, [group the rows](https://github.com/sylin-org/LinqR/blob/main/docs/SCENARIOS.md#5-how-is-open-work-split-between-owners).
 
-**Next:** [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · Reference: [Save a plan or a question](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/QUERY.md#plans-filters-and-questions)
+**Next:** [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · Reference: [Save a plan or a question](https://github.com/sylin-org/LinqR/blob/main/docs/QUERY.md#plans-filters-and-questions)

@@ -9,12 +9,11 @@ before choosing where to run it.
 ## Try three sources
 
 Keep the import, `Ticket` and `backlog()` from [the ticket project](https://github.com/sylin-org/LinqR/wiki/Run-the-example).
-Add these entries under `[dependencies]` alongside `linqr`.
+Add the two adapters and a runtime.
 
-```toml
-linqr-sqlite = { git = "https://github.com/sylin-org/LinqR", rev = "feaf8582d76a6eaf255c4fea19c1d9ad5e97d173" }
-linqr-stream = { git = "https://github.com/sylin-org/LinqR", rev = "feaf8582d76a6eaf255c4fea19c1d9ad5e97d173" }
-tokio = { version = "1", features = ["rt", "macros"] }
+```sh
+cargo add linqr-sqlite linqr-stream
+cargo add tokio --features rt,macros
 ```
 
 Replace the original `main` function with this block. The SQLite database
@@ -65,7 +64,7 @@ Run `cargo run`. You should see `Vec 2, SQLite 2, feed [1, 2]`.
 
 The feed counts qualifying arrivals. It knows nothing about edits to rows
 already in the database. To refresh a database answer on a signal, use
-[`watch_on`](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md#19-render-a-total-and-follow-updates).
+[`watch_on`](https://github.com/sylin-org/LinqR/blob/main/docs/SCENARIOS.md#19-render-a-total-and-follow-updates).
 Collecting every update works here because the replay ends. Read a live
 subscription one update at a time with `try_next().await?`.
 
@@ -81,4 +80,4 @@ Only ticket 43 qualifies. The result is `Vec 1, SQLite 1, feed [1]`.
 
 </details>
 
-**Next:** [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query) · Reference: [Choose another source](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md) · [Follow filesystem changes](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md#16-which-rust-files-change)
+**Next:** [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query) · Reference: [Choose another source](https://github.com/sylin-org/LinqR/blob/main/docs/PROVIDERS.md) · [Follow filesystem changes](https://github.com/sylin-org/LinqR/blob/main/docs/SCENARIOS.md#16-which-rust-files-change)

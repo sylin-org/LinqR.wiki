@@ -3,7 +3,7 @@
 **Ask your data a question in one line of Rust.** Run it on a collection, ask a
 database, or follow the answer as new rows arrive.
 
-[Try it in Rust](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · [Choose a source](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md) · [Look up an operator](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/QUICKSHEET.md)
+[Try it in Rust](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · [Choose a source](https://github.com/sylin-org/LinqR/blob/main/docs/PROVIDERS.md) · [Look up an operator](https://github.com/sylin-org/LinqR/blob/main/docs/QUICKSHEET.md)
 
 ## The count is still two. Who moved?
 
@@ -70,6 +70,5 @@ queue or [against a database](https://github.com/sylin-org/LinqR/wiki/Follow-a-c
 4. [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) in memory, in SQLite and on a feed.
 5. [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query) and see what happens when evaluation fails.
 
-**LinqR:Prelude** covers every release before 1.0. The examples use
-[revision feaf858](https://github.com/sylin-org/LinqR/tree/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173).
-[Pin the engine and its adapters together](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/COMPATIBILITY.md#upgrading).
+**LinqR:Prelude** covers every release before 1.0, and an API can
+[change between releases](https://github.com/sylin-org/LinqR/blob/main/docs/COMPATIBILITY.md#upgrading).

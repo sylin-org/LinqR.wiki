@@ -10,8 +10,7 @@ two rules. You can do this before connecting a database or writing a fixture.
 
 ## Ask for a counterexample
 
-In the [ticket project](https://github.com/sylin-org/LinqR/wiki/Run-the-example), add `features = ["verify"]` inside
-the braces of the `linqr` dependency, after the revision and a comma.
+In the [ticket project](https://github.com/sylin-org/LinqR/wiki/Run-the-example), run `cargo add linqr --features verify`.
 Insert this block just after the definitions of `current` and `proposed`.
 
 ```rust
@@ -22,8 +21,8 @@ if let Some(t) = change.added.materialize()? {
 }
 ```
 
-Run `cargo run`. On the example revision, LinqR found an **open, assigned
-ticket worth 8 points**. The assertion tests the generated ticket against
+Run `cargo run`. LinqR prints a ticket that only the proposed rule admits,
+such as an **open, assigned ticket worth 8 points**. The assertion tests the generated ticket against
 both original filters. Any ticket passing that assertion establishes that
 the two rules can disagree.
 
@@ -43,4 +42,4 @@ The last two cases can both yield `None` from `materialize`. Check
 Use `compare` to reason about possible rows. Run [the difference](https://github.com/sylin-org/LinqR/wiki/Home#ask-what-changed)
 on your own tickets to find the actual impact.
 
-**Next:** [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · Reference: [Verification semantics](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/QUERY.md#bind-and-compare-filters)
+**Next:** [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · Reference: [Verification semantics](https://github.com/sylin-org/LinqR/blob/main/docs/QUERY.md#bind-and-compare-filters)
