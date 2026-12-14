@@ -1,6 +1,6 @@
 # Run the ticket example
 
-[Home](https://github.com/sylin-org/LinqR/wiki/Home) · **Run it** · [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count)
+[Home](https://github.com/sylin-org/LinqR/wiki/Home) · **Run the example** · [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) · [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query)
 
 The [review queue](https://github.com/sylin-org/LinqR/wiki/Home) takes one crate and four rows. Start with a
 current stable Rust toolchain. No server or async runtime is required.
@@ -16,7 +16,7 @@ Add this line under `[dependencies]` in `Cargo.toml`. The revision keeps this
 tour reproducible while LinqR:Prelude evolves.
 
 ```toml
-linqr = { git = "https://github.com/sylin-org/LinqR", rev = "9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3" }
+linqr = { git = "https://github.com/sylin-org/LinqR", rev = "feaf8582d76a6eaf255c4fea19c1d9ad5e97d173" }
 ```
 
 Replace `src/main.rs` with the following program. Import the prelude and
@@ -53,8 +53,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let entering = proposed.except(&current);
     let leaving = current.except(&proposed);
-    let added = tickets.apply(&entering).select(|t| t.id).all().run()?;
-    let removed = tickets.apply(&leaving).select(|t| t.id).all().run()?;
+    let added = tickets.apply(&entering).select(|t| t.id).run()?;
+    let removed = tickets.apply(&leaving).select(|t| t.id).run()?;
     println!("Entering {added:?}, leaving {removed:?}");
 
     Ok(())
@@ -76,7 +76,7 @@ Entering [42], leaving [41]
 | `tickets.apply(&current)` | The rule bound to these tickets. Use `.query(…)` for an inline closure. |
 | `.count()` on that query | A pending request for a number. No rows have been read. |
 | `.run()?` | Execute synchronously. In async Rust, `.await?` starts execution when first polled. |
-| `.select(…).all().run()?` | Collect just the selected values. Here those values are ticket IDs. |
+| `.select(…).run()?` | Collect just the selected values. Here those values are ticket IDs. |
 
 ## Change one character
 
@@ -97,4 +97,5 @@ rules. Ticket 41 still leaves.
 
 Restore `>= 8` before continuing. Each lesson starts with this original program.
 
-**Next** · [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · [Check a rule without data](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) · [Use SQLite and a feed](https://github.com/sylin-org/LinqR/wiki/Follow-a-count)
+**Next:** [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule). Each later page starts from this program,
+so you can also go straight to [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) or [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count).

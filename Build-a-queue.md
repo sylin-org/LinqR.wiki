@@ -1,6 +1,6 @@
 # Which two tickets come first?
 
-[Home](https://github.com/sylin-org/LinqR/wiki/Home) · [Ticket project](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · **Build a queue** · [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query)
+[Home](https://github.com/sylin-org/LinqR/wiki/Home) · [Run the example](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) · **Build a queue** · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query)
 
 The team can review two tickets today. A teammate asks for the biggest
 open tickets. You rank the backlog, take two and check that they're open.
@@ -22,11 +22,11 @@ It holds no tickets. You can apply it to any queue of this type.
 ```rust
 let open_in_top_two = tickets.apply(&ranked)
     .take(2).query(|t| t.open)
-    .select(|t| t.id).all().run()?;
+    .select(|t| t.id).run()?;
 
 let top_two_open = tickets.apply(&ranked)
     .query(|t| t.open).take(2)
-    .select(|t| t.id).all().run()?;
+    .select(|t| t.id).run()?;
 
 println!("{open_in_top_two:?} versus {top_two_open:?}");
 ```
@@ -54,7 +54,7 @@ println!("{jobs} tickets, {points} points");
 You get **2 tickets, 21 points**. Ask for the summary directly when you only
 need the numbers.
 
-For a longer queue, [pull pages on demand](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/SCENARIOS.md#8-pull-the-next-page-when-the-caller-asks).
-For a breakdown by owner, [group the rows](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/SCENARIOS.md#5-how-is-open-work-split-between-owners).
+For a longer queue, [pull pages on demand](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md#8-pull-the-next-page-when-the-caller-asks).
+For a breakdown by owner, [group the rows](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md#5-how-is-open-work-split-between-owners).
 
-[Save a plan or a question](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/QUERY.md#plans-filters-and-questions) · [Use a database](https://github.com/sylin-org/LinqR/wiki/Follow-a-count)
+**Next:** [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · Reference: [Save a plan or a question](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/QUERY.md#plans-filters-and-questions)

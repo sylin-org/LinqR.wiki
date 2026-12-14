@@ -1,9 +1,9 @@
 # LinqR
 
-**A native query engine for Rust.** Write a question about your data, run it on a
-collection, ask a database, or follow the answer as new rows arrive.
+**Ask your data a question in one line of Rust.** Run it on a collection, ask a
+database, or follow the answer as new rows arrive.
 
-[Try it in Rust](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · [Choose a source](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/PROVIDERS.md) · [Look up an operator](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/QUICKSHEET.md)
+[Try it in Rust](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · [Choose a source](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md) · [Look up an operator](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/QUICKSHEET.md)
 
 ## The count is still two. Who moved?
 
@@ -52,8 +52,8 @@ Read `proposed.except(&current)` as “qualifies under the proposal and doesn't
 qualify today.” You have two new filters. Neither has read a ticket yet.
 
 ```rust
-let added = tickets.apply(&entering).select(|t| t.id).all().run()?;
-let removed = tickets.apply(&leaving).select(|t| t.id).all().run()?;
+let added = tickets.apply(&entering).select(|t| t.id).run()?;
+let removed = tickets.apply(&leaving).select(|t| t.id).run()?;
 ```
 
 **Ticket 42 enters. Ticket 41 leaves.** Ticket 43 stays. Ticket 44 is
@@ -64,12 +64,12 @@ queue or [against a database](https://github.com/sylin-org/LinqR/wiki/Follow-a-c
 
 ## Where to go next
 
-- [Run the example](https://github.com/sylin-org/LinqR/wiki/Run-the-example) and change one character in the rule.
-- [Check a rule without test data](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) and generate a ticket that distinguishes two rules.
-- [Build a review queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) and see why the order of two calls matters.
-- [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) in memory, in SQLite and on a feed.
-- [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query) and see what happens when evaluation fails.
+1. [Run the example](https://github.com/sylin-org/LinqR/wiki/Run-the-example) and change one character in the rule.
+2. [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) without test data and generate a ticket that distinguishes two rules.
+3. [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) and see why the order of two calls matters.
+4. [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) in memory, in SQLite and on a feed.
+5. [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query) and see what happens when evaluation fails.
 
 **LinqR:Prelude** covers every release before 1.0. The examples use
-[revision 9c9e2b5](https://github.com/sylin-org/LinqR/tree/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3).
-[Pin the engine and its adapters together](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/COMPATIBILITY.md#upgrading).
+[revision feaf858](https://github.com/sylin-org/LinqR/tree/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173).
+[Pin the engine and its adapters together](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/COMPATIBILITY.md#upgrading).

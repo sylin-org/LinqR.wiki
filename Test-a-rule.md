@@ -1,6 +1,6 @@
 # Could anyone qualify under the new rule alone?
 
-[Home](https://github.com/sylin-org/LinqR/wiki/Home) · [Run it](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · **Check a rule** · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count)
+[Home](https://github.com/sylin-org/LinqR/wiki/Home) · [Run the example](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · **Check a rule** · [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · [Inspect a query](https://github.com/sylin-org/LinqR/wiki/Inspect-a-query)
 
 Suppose the queue is empty. Running `proposed.except(&current)` over it
 finds nobody. Would that still be true tomorrow?
@@ -16,7 +16,7 @@ Insert this block just after the definitions of `current` and `proposed`.
 
 ```rust
 let change = current.compare(&proposed);
-if let Some(t) = change.added.materialize::<Ticket>()? {
+if let Some(t) = change.added.materialize()? {
     assert!(!current.matches(&t)? && proposed.matches(&t)?);
     println!("An assigned, open ticket worth {} points qualifies.", t.points);
 }
@@ -43,4 +43,4 @@ The last two cases can both yield `None` from `materialize`. Check
 Use `compare` to reason about possible rows. Run [the difference](https://github.com/sylin-org/LinqR/wiki/Home#ask-what-changed)
 on your own tickets to find the actual impact.
 
-[Verification semantics](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/QUERY.md#bind-and-compare-filters) · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count)
+**Next:** [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · Reference: [Verification semantics](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/QUERY.md#bind-and-compare-filters)

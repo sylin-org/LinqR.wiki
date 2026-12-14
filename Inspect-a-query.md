@@ -1,6 +1,6 @@
 # Where did the work happen?
 
-[Home](https://github.com/sylin-org/LinqR/wiki/Home) · [Three sources](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · **Inspect a query**
+[Home](https://github.com/sylin-org/LinqR/wiki/Home) · [Run the example](https://github.com/sylin-org/LinqR/wiki/Run-the-example) · [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) · [Build a queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · [Follow the count](https://github.com/sylin-org/LinqR/wiki/Follow-a-count) · **Inspect a query**
 
 A count of two tells you nothing about how many rows crossed the database
 boundary. Inspect the exact question you plan to run.
@@ -11,7 +11,7 @@ In [the three-source program](https://github.com/sylin-org/LinqR/wiki/Follow-a-c
 `db.insert(&tickets)?;` and before running the stored count.
 
 ```rust
-println!("{}", (&table).exec(&reviews).explain()?);
+println!("{}", table.ask(&reviews).explain()?);
 ```
 
 Look for the count and the selected source. The report describes the request
@@ -19,7 +19,7 @@ and the engine's plan. SQLite computes the aggregate. A scan of the table
 inside SQLite is consistent with delivering just one answer to Rust.
 
 The layout and access path can vary with the database and indexes. For actual
-delivery times, [attach a monitor to the execution](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/PROVIDERS.md#inspect-a-run).
+delivery times, [attach a monitor to the execution](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md#inspect-a-run).
 A plan alone can't tell you how long a run took.
 
 ## What happens when evaluation fails?
@@ -49,7 +49,7 @@ That rule belongs to the caller. LinqR has no basis for deciding whether a
 zero estimate means free work, missing information or a mistake.
 
 A provider that cannot preserve an operation must return an error.
-[Check the four kinds of storage error](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/PROVIDERS.md#errors) and the
-[provider matrix](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/PROVIDERS.md#conformance-matrix) before moving a query.
+[Check the four kinds of storage error](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md#errors) and the
+[provider matrix](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/PROVIDERS.md#conformance-matrix) before moving a query.
 
-[Review the queue](https://github.com/sylin-org/LinqR/wiki/Build-a-queue) · [Check a rule](https://github.com/sylin-org/LinqR/wiki/Test-a-rule) · [Verify an adapter](https://github.com/sylin-org/LinqR/blob/9c9e2b5bf0c9e6cdb6e8bc52c3cbf8571db9a4b3/docs/ADAPTERS.md#verify-before-claiming-support)
+**End of the tour.** Reference: [Read a compiler error](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/DIAGNOSTICS.md) · [Worked examples](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/SCENARIOS.md) · [Verify an adapter](https://github.com/sylin-org/LinqR/blob/feaf8582d76a6eaf255c4fea19c1d9ad5e97d173/docs/ADAPTERS.md#verify-before-claiming-support)
